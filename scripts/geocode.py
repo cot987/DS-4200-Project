@@ -4,7 +4,7 @@
 # ///
 """Turn stray animals' found locations into map coordinates (needs internet, run once).
 
-Run:     uv run geocode.py
+Run:     uv run scripts/geocode.py   (from the repo root)
 Reads:   data/shelter_clean.csv          (from clean.py)
 Writes:  data/crossing_coords.csv        (one row per cleaned street intersection,
                                           with its coordinates and ZIP code)
@@ -21,10 +21,10 @@ from pathlib import Path
 
 import pandas as pd
 
-HERE = Path(__file__).parent
-CLEAN_PATH = HERE / "data" / "shelter_clean.csv"
-COORDS_PATH = HERE / "data" / "crossing_coords.csv"
-ZIPS_PATH = HERE / "data" / "zip_boundaries.geojson"
+ROOT = Path(__file__).parent.parent  # repo root; this file lives in scripts/
+CLEAN_PATH = ROOT / "data" / "shelter_clean.csv"
+COORDS_PATH = ROOT / "data" / "crossing_coords.csv"
+ZIPS_PATH = ROOT / "data" / "zip_boundaries.geojson"
 
 # Santa Clara County's free address locator; it understands "A & B" intersections
 LOCATOR_URL = (

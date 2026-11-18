@@ -4,7 +4,7 @@
 # ///
 """Map: does where a stray was found change what happens to it? (runs offline)
 
-Run:     uv run map.py
+Run:     uv run scripts/map.py   (from the repo root)
 Reads:   data/shelter_clean.csv, data/crossing_coords.csv, data/zip_boundaries.geojson
 Writes:  charts/map.html  (open in a browser to preview)
          charts/map.json  (Vega-Lite spec, for embedding on the website)
@@ -23,8 +23,8 @@ import shapely
 
 from geocode import GOOD_MATCHES, eligible_strays
 
-HERE = Path(__file__).parent
-OUT_DIR = HERE / "charts"
+ROOT = Path(__file__).parent.parent  # repo root; this file lives in scripts/
+OUT_DIR = ROOT / "charts"
 
 MIN_STRAYS = 50  # below this, chance alone moves a rate as much as real differences
 PCT_BAND = 0.12  # color range for both % measures: city value ± 12 points
@@ -49,8 +49,8 @@ SHELTER = (-121.8500, 37.2945)  # 2750 Monterey Rd
 
 def load_strays():
     """Every stray with a precise found location, tagged with its ZIP code."""
-    strays = eligible_strays(pd.read_csv(HERE / "data" / "shelter_clean.csv"))
-    coords = pd.read_csv(HERE / "data" / "crossing_coords.csv", dtype={"zip": str})
+    strays = eligible_strays(pd.read_csv(ROOT / "data" / "shelter_clean.csv"))
+    coords = pd.read_csv(ROOT / "data" / "crossing_coords.csv", dtype={"zip": str})
     precise = coords[coords["match_type"].isin(GOOD_MATCHES) & coords["zip"].notna()]
     located = strays.merge(precise[["query", "zip"]], on="query")
     print(
@@ -301,7 +301,7 @@ def main():
     strays = load_strays()
     by_zip, city = zip_summary(strays)
 
-    shapes = gpd.read_file(HERE / "data" / "zip_boundaries.geojson")
+    shapes = gpd.read_file(ROOT / "data" / "zip_boundaries.geojson")
     # Keep every ZIP, even ones no strays came from, so the map has no holes
     zips = shapes.rename(columns={"ZIPCODE": "zip"}).merge(by_zip, on="zip", how="left")
     zips["strays"] = zips["strays"].fillna(0).astype(int)

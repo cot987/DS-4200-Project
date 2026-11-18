@@ -1,6 +1,6 @@
 """Clean the San José animal shelter data (FY 2025-26) and add derived columns.
 
-Run from anywhere:  uv run python clean.py
+Run from the repo root:  uv run python scripts/clean.py
 Reads:   animalshelterdata_fy2526.csv   (raw export, one row per shelter stay)
 Writes:  data/shelter_clean.csv         (every chart should read this file)
 
@@ -14,9 +14,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-HERE = Path(__file__).parent
-RAW_PATH = HERE / "animalshelterdata_fy2526.csv"
-OUT_PATH = HERE / "data" / "shelter_clean.csv"
+ROOT = Path(__file__).parent.parent  # repo root; this file lives in scripts/
+RAW_PATH = ROOT / "animalshelterdata_fy2526.csv"
+OUT_PATH = ROOT / "data" / "shelter_clean.csv"
 
 # Columns we don't need:
 # - OutcomeSubtype is empty in every row; IntakeReason is ~95% empty.
