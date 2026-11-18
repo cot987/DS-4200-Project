@@ -3,3 +3,6 @@
 
 # macOS folder metadata
 .DS_Store
+
+# Python bytecode cache
+__pycache__/
