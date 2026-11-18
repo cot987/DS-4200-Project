@@ -4,7 +4,7 @@
 # ///
 """Map: does where a stray was found change what happens to it? (runs offline)
 
-Run:     uv run scripts/map.py   (from the repo root)
+Run from the repo root:  python scripts/map.py
 Reads:   data/shelter_clean.csv, data/crossing_coords.csv, data/zip_boundaries.geojson
 Writes:  charts/map.html  (open in a browser to preview)
          charts/map.json  (Vega-Lite spec, for embedding on the website)

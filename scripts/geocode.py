@@ -4,7 +4,7 @@
 # ///
 """Turn stray animals' found locations into map coordinates (needs internet, run once).
 
-Run:     uv run scripts/geocode.py   (from the repo root)
+Run from the repo root:  python scripts/geocode.py
 Reads:   data/shelter_clean.csv          (from clean.py)
 Writes:  data/crossing_coords.csv        (one row per cleaned street intersection,
                                           with its coordinates and ZIP code)

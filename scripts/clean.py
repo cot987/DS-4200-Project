@@ -1,6 +1,10 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pandas"]
+# ///
 """Clean the San José animal shelter data (FY 2025-26) and add derived columns.
 
-Run from the repo root:  uv run python scripts/clean.py
+Run from the repo root:  python scripts/clean.py
 Reads:   animalshelterdata_fy2526.csv   (raw export, one row per shelter stay)
 Writes:  data/shelter_clean.csv         (every chart should read this file)
 
