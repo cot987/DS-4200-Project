@@ -297,7 +297,11 @@ def build_chart(zips, city):
     )
 
 
-def main():
+def build_map():
+    """Build the map. Returns (chart, per-ZIP table, citywide values).
+
+    Notebooks can call this directly to show the map without saving files.
+    """
     strays = load_strays()
     by_zip, city = zip_summary(strays)
 
@@ -314,7 +318,11 @@ def main():
         f"{(zips['strays'] == 0).sum()} with no strays)"
     )
 
-    chart = build_chart(zips, city)
+    return build_chart(zips, city), zips, city
+
+
+def main():
+    chart, _, _ = build_map()
     OUT_DIR.mkdir(exist_ok=True)
     chart.save(OUT_DIR / "map.html")
     chart.save(OUT_DIR / "map.json")
