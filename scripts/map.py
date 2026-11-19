@@ -141,11 +141,9 @@ def make_chart(zips, city):
         .encode(
             color=alt.Color(
                 "value:O",
-                # Listed 6 -> 0 so "above city" sits at the top of the legend
                 scale=alt.Scale(domain=[6, 5, 4, 3, 2, 1, 0], range=COLORS[::-1]),
                 legend=alt.Legend(
-                    title="Compared with city",
-                    # Show step names in days or % points, to match the dropdown
+                    title="Compared with city average",
                     labelExpr=f"(measure == '{STAY}' ? {DAY_LABELS} : {PCT_LABELS})"
                     "[datum.value]",
                     labelLimit=200,
