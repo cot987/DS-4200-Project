@@ -91,7 +91,6 @@ def load_data():
         .reset_index()
     )
 
-    # Which color step (0-6) each ZIP falls in, based on its distance from the city
     def step(diff, cuts):
         return pd.cut(diff, [-math.inf, *cuts, math.inf], labels=False, right=False)
 
@@ -115,7 +114,26 @@ def load_data():
 
 
 def make_chart(zips, city):
-    """Gray base map + colored ZIPs + place names + shelter marker."""
+    """Map and scatterplot side by side, linked so each highlights the other."""
+    colored_zips = zips[zips["enough"]]
+    points = pd.DataFrame(colored_zips.drop(columns="geometry"))
+    r = points["euth"].corr(points["severe"])
+
+    dropdown = alt.binding_select(options=MEASURES, name="Color ZIP codes by: ")
+    measure = alt.param(name="measure", value=EUTH, bind=dropdown)
+    hover = alt.selection_point(
+        name="hover", on="mouseover", clear="mouseout", fields=["zip"], empty=False
+    )
+    brush = alt.selection_interval(name="brush", encodings=["x", "y"])
+
+    tooltip = [
+        alt.Tooltip("zip:N", title="ZIP code"),
+        alt.Tooltip("strays:Q", title="Strays found here"),
+        alt.Tooltip("euth:Q", title="Euthanasia rate", format=".0%"),
+        alt.Tooltip("stay:Q", title="Median stay (days)"),
+        alt.Tooltip("severe:Q", title="Severe medical at intake", format=".0%"),
+    ]
+
     base = (
         alt.Chart(zips)
         .mark_geoshape(fill="white", stroke="#bbb", strokeWidth=0.5)
@@ -127,14 +145,8 @@ def make_chart(zips, city):
         )
     )
 
-    dropdown = alt.binding_select(options=MEASURES, name="Color ZIP codes by: ")
-    measure = alt.param(name="measure", value=EUTH, bind=dropdown)
-    hover = alt.selection_point(
-        on="mouseover", clear="mouseout", fields=["zip"], empty=False
-    )
-
     colored = (
-        alt.Chart(zips[zips["enough"]])
+        alt.Chart(colored_zips)
         .mark_geoshape()
         .transform_fold(MEASURES, as_=["variable", "value"])
         .transform_filter(alt.datum.variable == measure)
@@ -147,19 +159,18 @@ def make_chart(zips, city):
                     labelExpr=f"(measure == '{STAY}' ? {DAY_LABELS} : {PCT_LABELS})"
                     "[datum.value]",
                     labelLimit=200,
+                    orient="top-left",
+                    fillColor="white",
+                    padding=6,
                 ),
             ),
+            opacity=alt.condition(brush, alt.value(1), alt.value(0.2)),
             stroke=alt.condition(hover, alt.value("#222"), alt.value("white")),
             strokeWidth=alt.condition(hover, alt.value(2.5), alt.value(0.8)),
-            tooltip=[
-                alt.Tooltip("zip:N", title="ZIP code"),
-                alt.Tooltip("strays:Q", title="Strays found here"),
-                alt.Tooltip("euth:Q", title="Euthanasia rate", format=".0%"),
-                alt.Tooltip("stay:Q", title="Median stay (days)"),
-                alt.Tooltip("severe:Q", title="Severe medical at intake", format=".0%"),
-            ],
+            tooltip=tooltip,
         )
         .add_params(measure, hover)
+        .properties(name="map_zips")
     )
 
     places = alt.Chart(pd.DataFrame(PLACES, columns=["name", "lon", "lat"])).encode(
@@ -180,26 +191,96 @@ def make_chart(zips, city):
         )
     )
 
-    colored_zips = zips[zips["enough"]]
-    r = colored_zips["euth"].corr(colored_zips["severe"])
-
-    return (
+    map_view = (
         alt.layer(base, colored, place_halo, place_text, shelter)
         .project(type="mercator")
         .properties(
-            width=620,
-            height=380,
+            width=560,
+            height=345,
             title=alt.Title(
-                "ZIP codes with more euthanasia also have more strays arriving in severe medical condition",
+                "Where: each ZIP compared with the city average",
+                subtitle=f"Blank = fewer than {MIN_STRAYS} strays. ◆ = the shelter.",
+                anchor="start",
+            ),
+        )
+    )
+
+    x = alt.X(
+        "severe:Q",
+        title="% arriving in severe medical condition",
+        axis=alt.Axis(format=".0%"),
+        scale=alt.Scale(zero=False),
+    )
+    y = alt.Y(
+        "euth:Q",
+        title="Euthanasia rate",
+        axis=alt.Axis(format=".0%"),
+        scale=alt.Scale(zero=False),
+    )
+
+    city_x = (
+        alt.Chart(pd.DataFrame({"severe": [city["severe"]]}))
+        .mark_rule(color="#bbb")
+        .encode(x="severe:Q")
+    )
+    city_y = (
+        alt.Chart(pd.DataFrame({"euth": [city["euth"]]}))
+        .mark_rule(color="#bbb")
+        .encode(y="euth:Q")
+    )
+    trend = (
+        alt.Chart(points)
+        .transform_regression("severe", "euth")
+        .mark_line(color="#888", strokeDash=[4, 4])
+        .encode(x=x, y=y)
+    )
+    dots = (
+        alt.Chart(points)
+        .mark_circle(opacity=0.9)
+        .encode(
+            x=x,
+            y=y,
+            size=alt.Size(
+                "strays:Q",
+                scale=alt.Scale(domain=[0, 850], range=[0, 700]),
+                legend=alt.Legend(title="Strays found", values=[50, 200, 500, 800]),
+            ),
+            color=alt.condition(brush, alt.value("#555"), alt.value("#ddd")),
+            stroke=alt.condition(hover, alt.value("#222"), alt.value("white")),
+            strokeWidth=alt.condition(hover, alt.value(2.5), alt.value(1)),
+            order=alt.Order("strays:Q", sort="descending"),
+            tooltip=tooltip,
+        )
+        .add_params(brush, hover)
+        .properties(name="scatter_dots")
+    )
+
+    scatter_view = alt.layer(city_x, city_y, trend, dots).properties(
+        width=300,
+        height=300,
+        title=alt.Title(
+            "Euthanasia vs. severe intake, one dot per ZIP",
+            subtitle="Gray lines = city averages. Dashed = trend.",
+            anchor="start",
+        ),
+    )
+
+    return (
+        alt.hconcat(map_view, scatter_view, spacing=40)
+        .properties(
+            title=alt.Title(
+                "ZIP codes with more euthanasia also have more strays arriving in "
+                "severe medical condition",
                 subtitle=[
-                    f"Across the {len(colored_zips)} colored ZIP codes, r = {r:.2f}.",
+                    f"Across the {len(points)} colored ZIP codes, r = {r:.2f}. "
                     f"City values: {city['euth']:.0%} euthanized, "
                     f"{city['stay']:g}-day median stay, "
                     f"{city['severe']:.0%} arrive in severe medical condition.",
-                    f"Blank = fewer than {MIN_STRAYS} strays (too few to compare). "
-                    "◆ = the shelter. Strays only.",
+                    "Drag a box on the scatterplot to highlight those ZIPs on the map. "
+                    "Hover a ZIP on either side to find it on the other. Strays only.",
                 ],
                 anchor="start",
+                offset=12,
             ),
         )
         .configure_view(stroke=None)
