@@ -35,20 +35,16 @@ All outputs are committed, so you only need to rerun a step if you change it or 
 
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate          # Windows: .venv\Scripts\activate
+   source .venv/bin/activate
    pip install -U -r requirements.txt
    ```
 
-   Activate it again (`source .venv/bin/activate`) in every new terminal. For the notebooks, pick
-   `.venv` as the kernel. If you use uv: `uv venv && uv pip install -r requirements.txt`.
-   If `requirements.txt` changes, rerun the `pip install` line.
-
-2. Run the steps from the repo root, in order:
+1. Run the steps from the repo root, in order:
 
    ```bash
-   python scripts/clean.py     # raw CSV -> data/shelter_clean.csv
-   python scripts/geocode.py   # needs internet; only geocodes locations not already saved
-   python scripts/map.py       # offline -> charts/map.html and charts/map.json
+   python scripts/clean.py
+   python scripts/geocode.py
+   python scripts/map.py
    ```
 
 ## Charts
