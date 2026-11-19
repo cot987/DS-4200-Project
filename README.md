@@ -23,18 +23,25 @@ data/
 charts/
   map.html, map.json           the map (preview in a browser / embed on the website)
 *.ipynb                        exploratory charts (read data/shelter_clean.csv)
-requirements.txt               Python packages the scripts need
+requirements.txt               Python packages the scripts and notebooks need
+.venv/                         your local Python environment (not committed)
 ```
 
 ## How to run
 
 All outputs are committed, so you only need to rerun a step if you change it or the step before it.
 
-1. Install the packages once (`-U` also upgrades any old versions you already have):
+1. Create a virtual environment and install the packages (once):
 
    ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate          # Windows: .venv\Scripts\activate
    pip install -U -r requirements.txt
    ```
+
+   Activate it again (`source .venv/bin/activate`) in every new terminal. For the notebooks, pick
+   `.venv` as the kernel. If you use uv: `uv venv && uv pip install -r requirements.txt`.
+   If `requirements.txt` changes, rerun the `pip install` line.
 
 2. Run the steps from the repo root, in order:
 
@@ -48,5 +55,5 @@ All outputs are committed, so you only need to rerun a step if you change it or 
 
 | Chart | Status | File |
 | --- | --- | --- |
-| Map: does where a stray is found change what happens to it? | Done (interactive: metric dropdown, hover tooltips) | `charts/map.html` |
+| Map: ZIP codes with more euthanasia also have more strays arriving in severe medical condition | Done (interactive: metric dropdown, hover outline + tooltips) | `charts/map.html` |
 | Exploratory charts | Early drafts | notebooks |

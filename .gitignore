@@ -6,3 +6,6 @@
 
 # Python bytecode cache
 __pycache__/
+
+# Local Python virtual environment
+.venv/

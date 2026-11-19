@@ -1,6 +1,6 @@
-# Install or upgrade with:  pip install -U -r requirements.txt
 pandas>=2.0
-altair>=6      # older Altair fails on current Python/pandas
+altair>=6
 geopandas>=1.0
-shapely>=2.1   # map.py uses shapely.orient_polygons, added in 2.1
+shapely>=2.1
 requests
+ipykernel
