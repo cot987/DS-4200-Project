@@ -28,6 +28,18 @@ OUT_PATH = ROOT / "data" / "shelter_clean.csv"
 # - Age is a whole number measured on inconsistent dates, so we rebuild it from DOB.
 DROP_COLUMNS = ["OutcomeSubtype", "IntakeReason", "AnimalName", "LastUpdate", "Age"]
 
+# Raw columns allowed to be blank. A blank in any other raw column drops the row.
+# (Name, secondary color and location are often unrecorded; the last two columns
+# are mostly empty and get dropped anyway.)
+OPTIONAL_COLUMNS = [
+    "AnimalName",
+    "SecondaryColor",
+    "Jurisdiction",
+    "Crossing",
+    "OutcomeSubtype",
+    "IntakeReason",
+]
+
 # Raw outcome codes -> a handful of readable groups (one color each on every chart).
 OUTCOME_GROUPS = {
     "ADOPTION": "Adoption",
@@ -82,10 +94,17 @@ def load_raw(path):
 
 
 def drop_bad_rows(df):
-    """Remove rows we can't use and print how many each rule removed."""
+    """Remove rows we can't use and print how many each rule removed.
+
+    A row can break more than one rule, so the counts can add up to more than
+    the total dropped.
+    """
+    required = [col for col in df.columns if col not in OPTIONAL_COLUMNS]
     steps = [
         # No outcome yet (still in the shelter, or never recorded)
         ("no outcome", df["OutcomeDate"].isna() | df["OutcomeType"].isna()),
+        # Missing info we need, e.g. birth date, intake subtype, outcome condition
+        ("blank in a required column", df[required].isna().any(axis=1)),
         # Outcome dated after the record was last edited = typo (e.g. year 2029)
         ("outcome date in the future", df["OutcomeDate"] > df["LastUpdate"]),
     ]
@@ -93,6 +112,7 @@ def drop_bad_rows(df):
         print(f"  dropped {bad.sum():>4} rows: {reason}")
 
     any_bad = np.logical_or.reduce([bad for _, bad in steps])
+    print(f"  dropped {any_bad.sum():>4} rows in total (some broke several rules)")
     return df[~any_bad].copy()
 
 
