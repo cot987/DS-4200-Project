@@ -51,5 +51,5 @@ All outputs are committed, so you only need to rerun a step if you change it or 
 
 | Chart | Status | File |
 | --- | --- | --- |
-| Map + linked scatterplot: ZIP codes with more euthanasia also have more strays arriving in severe medical condition | Done (interactive: metric dropdown, brush on scatterplot highlights map, linked hover + tooltips) | `charts/map.html` |
+| Map + linked scatterplot: ZIP codes with more euthanasia also have more strays arriving in severe medical condition | Done (interactive: metric radio buttons, brush on scatterplot highlights map, linked hover + tooltips) | `charts/map.html` |
 | Exploratory charts | Early drafts | notebooks |

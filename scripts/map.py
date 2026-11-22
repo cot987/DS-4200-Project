@@ -6,7 +6,7 @@ Writes:  charts/map.html  (open in a browser to preview)
          charts/map.json  (Vega-Lite spec, for embedding on the website)
 
 Each ZIP code is colored by how far it sits from the citywide value, for one of
-three measures picked from a dropdown. ZIPs with fewer than 50 strays are gray.
+three measures picked with radio buttons. ZIPs with fewer than 50 strays are gray.
 """
 
 import math
@@ -119,8 +119,8 @@ def make_chart(zips, city):
     points = pd.DataFrame(colored_zips.drop(columns="geometry"))
     r = points["euth"].corr(points["severe"])
 
-    dropdown = alt.binding_select(options=MEASURES, name="Color ZIP codes by: ")
-    measure = alt.param(name="measure", value=EUTH, bind=dropdown)
+    radio = alt.binding_radio(options=MEASURES, name="Color ZIP codes by: ")
+    measure = alt.param(name="measure", value=EUTH, bind=radio)
     hover = alt.selection_point(
         name="hover", on="mouseover", clear="mouseout", fields=["zip"], empty=False
     )
