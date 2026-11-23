@@ -71,7 +71,7 @@
       <p>Here are the questions our charts attempt to answer:</p>
       <ol class="tasks">
         <li><strong>What usually happens to animals checked in at the shelter?</strong>
-        <li><strong>Do traits change outcomes?</strong> Are older animals or cats worse off?</li>
+        <li><strong>Do traits change outcomes?</strong> Are older animals, cats, or certain coat colors worse off?</li>
         <li><strong>What drives length of stay?</strong> Traits and arrival circumstances side by side.</li>
         <li><strong>Does where a stray is found matter?</strong> Comparing San José ZIP codes.</li>
       </ol>
@@ -157,6 +157,28 @@
         </div>
       </article>
 
+      <!-- V2: age at intake by sex (static) -->
+      <article class="chart-section" id="chart-age-sex">
+        <div class="prose">
+          <p class="label">Overview</p>
+          <h3>Who comes into the shelter?</h3>
+          <p class="lead">The ages of the animals that arrive, split by sex.</p>
+        </div>
+        <figure class="chart">
+          <img src="charts/age_by_sex.png" width="685" height="437"
+               alt="Two histograms of age at intake, one for female and one for male dogs and cats. Both have the same shape: a tall bar for animals under one year old, then a long, thin tail out to about 20 years.">
+        </figure>
+        <div class="prose">
+          <p class="finding">
+            Most animals arrive very young: <strong>55%</strong> are under one year old, and only
+            6% are 8 or older. The female and male histograms have almost the same shape, and the
+            split is close to even (48% female, 52% male). Sex barely changes outcomes either:
+            46% of females and 44% of males are adopted. So sex is a trait that doesn't matter
+            much, while age, as the next chart shows, does.
+          </p>
+        </div>
+      </article>
+
       <!-- V3: outcomes by life stage (interactive) -->
       <article class="chart-section" id="chart-life-stage">
         <div class="prose">
@@ -183,6 +205,31 @@
             to 14% for every other stage. Not all of the news is bad: 32% of seniors go home to
             their owners, the most of any stage. Babies, at the other end, are mostly adopted or
             sent to partner groups.
+          </p>
+        </div>
+      </article>
+
+      <!-- V8: adoption rate by coat color (interactive) -->
+      <article class="chart-section" id="chart-color">
+        <div class="prose">
+          <p class="label">Traits</p>
+          <h3>Does coat color matter?</h3>
+          <p class="lead">
+            Color is the first thing an adopter sees. Brown and colleagues (2013) found that looks
+            affected how long dogs stayed at two shelters. Here is adoption rate by primary coat
+            color, for color groups with at least 25 animals.
+          </p>
+        </div>
+        <figure class="chart">
+          <div class="vis" id="vis-color" data-spec="charts/coat_color.json">Loading chart…</div>
+        </figure>
+        <div class="prose">
+          <p class="finding">
+            Color makes some difference, but not much. Within each group in the “Animal” menu,
+            adoption rates vary by <strong>15 to 22 points</strong> from the least to the most
+            adopted color: for kittens, from 44% to 61%. Some of that is chance, since several
+            color groups have fewer than 50 animals. For comparison, health at intake moves
+            adoption from 12% (severe medical) to 54% (healthy), about twice as wide a gap.
           </p>
         </div>
       </article>
@@ -312,10 +359,11 @@
     </section>
 
     <!-- ===================== Findings ===================== -->
-    <section id="findings" class="prose">
+    <section id="findings">
+      <div class="prose">
       <h2>Findings and future work</h2>
       <p>
-        Across all six charts, one pattern holds: <strong>an animal's arrival circumstances
+        Across all the charts, one pattern holds: <strong>an animal's arrival circumstances
         matter more than its traits.</strong> Health at intake is the biggest factor, and among
         the traits only being a senior matters much.
       </p>
@@ -353,12 +401,36 @@
       </ul>
 
       <h3>Future work</h3>
+      <!-- <p class="label">Early look</p> -->
+      <h3 class="early-look-title">Does a crowded shelter euthanize more?</h3>
+      <p class="lead">
+        Each band is one month, colored by its <em>net intake</em>: animals entering minus
+        animals leaving. The line is that month's euthanasia rate.
+      </p>
+      <div class="try-it">
+        <p class="try-it-title">Try it</p>
+        <ul>
+          <li><strong>Species</strong> (menu under the chart): show dogs only or cats only.</li>
+          <li><strong>Compare with → Following month</strong>: pair each month's net intake with the <em>next</em> month's euthanasia rate, to check whether crowding comes first.</li>
+          <li><strong>Hover</strong> a month for how many animals entered and left, and its exact rate.</li>
+        </ul>
+      </div>
+      </div>
+      <figure class="chart">
+        <div class="vis" id="vis-crowding" data-spec="charts/intake_pressure.json">Loading chart…</div>
+      </figure>
+      <div class="prose">
+      <p>
+        Months when more animals arrived than left also had higher euthanasia rates
+        (<strong>r = 0.88</strong> over the 12 months). We don't count this as a finding yet,
+        for two reasons. First, kitten season probably drives both: kitten intakes rise from 45
+        in January to 721 in May. Second, July looks extra crowded only because animals already
+        in the shelter before July aren't in the data, so few animals “leave” that month.
+        Without July, r drops to 0.80, and against the following month's rate it drops to
+        0.51. Separating crowding from the season would need several years of data.
+      </p>
+      <p>Other ideas for future work:</p>
       <ul>
-        <li>
-          <strong>Shelter crowding.</strong> Months when more animals arrived than left also had
-          higher euthanasia rates (r = 0.88 over 12 months). But kitten season probably drives
-          both, so separating them needs several years of data.
-        </li>
         <li>
           <strong>Recovery.</strong> Compare each animal's health at intake with its condition at
           outcome, to see whether animals that arrive sick and recover are adopted as quickly as
@@ -369,6 +441,7 @@
           could be chance, so readers don't over-read small samples.
         </li>
       </ul>
+      </div>
     </section>
 
     <!-- ===================== References ===================== -->

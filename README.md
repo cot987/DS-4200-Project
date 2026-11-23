@@ -26,6 +26,9 @@ charts/
   length_of_stay.json          V4, saved by Final_Visualizations.ipynb
   defied_the_odds.json         V5, saved by Final_Visualizations.ipynb
   outcome_counts.png           V1 as a static image for the website
+  age_by_sex.png               V2 as a static image for the website
+  coat_color.json              V8, saved by Final_Visualizations.ipynb
+  intake_pressure.json         V7, saved by Final_Visualizations.ipynb
   dogs_vs_cats.png             V6 as a static image for the website
   config.json                  font and title style shared by every chart on the website
 index.html                     the project website (one scrolling page)
@@ -66,15 +69,18 @@ python3 -m http.server
 ```
 
 Then open <http://localhost:8000>. If you change a chart in `Final_Visualizations.ipynb`,
-rerun the notebook: V3, V4, and V5 save their JSON into `charts/` themselves.
+rerun the notebook: V3, V4, V5, V7, and V8 save their JSON into `charts/` themselves.
 
 ## Charts
 
 | Chart | Status | File |
 | --- | --- | --- |
 | V1 Outcome counts | Static image | `charts/outcome_counts.png` |
+| V2 Age at intake by sex | Static image | `charts/age_by_sex.png` |
 | V3 Outcomes by life stage | Interactive: hover, click a bar to filter | `charts/outcomes_by_life_stage.json` |
+| V8 Adoption rate by coat color | Interactive: animal dropdown, tooltips | `charts/coat_color.json` |
 | V6 Dogs vs. cats | Static image | `charts/dogs_vs_cats.png` |
 | V4 Length of stay by factor | Interactive: dropdown, click a bar to highlight | `charts/length_of_stay.json` |
 | Map + linked scatterplot: ZIP codes with more euthanasia also have more strays arriving in severe medical condition | Interactive: measure radio buttons, brush on scatterplot highlights map, linked hover + tooltips | `charts/map.json` |
 | V5 Defied the odds | Interactive: click a region, brush, tooltips | `charts/defied_the_odds.json` |
+| V7 Net intake vs. euthanasia rate (Future work) | Interactive: species and timing dropdowns, tooltips | `charts/intake_pressure.json` |

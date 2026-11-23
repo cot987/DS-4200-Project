@@ -301,3 +301,9 @@ li + li {
 .site-footer p {
   margin: 0.25rem 0;
 }
+
+/* The "early look" chart heading inside Future work matches the chart headings */
+.early-look-title {
+  font-size: 1.4rem;
+  margin-top: 0;
+}
