@@ -9,8 +9,8 @@ Reads:   animalshelterdata_fy2526.csv   (raw export, one row per shelter stay)
 Writes:  data/shelter_clean.csv         (every chart should read this file)
 
 Guiding question: what decides how long an animal stays and whether it's adopted
-or euthanized: who it is (species, age, breed, sex) or how it arrived (health
-condition, intake type)?
+or euthanized: its traits (species, age, breed, sex) or its arrival circumstances
+(health at intake, intake type, where it was found)?
 """
 
 from pathlib import Path
@@ -207,10 +207,10 @@ def check(df):
     assert df.shape[1] > 10, "need more than 10 features"
 
 
-# Final column order: id, who it is, how it arrived, what happened, where
+# Final column order: id, traits, arrival circumstances, what happened, where
 COLUMNS = [
     "AnimalID",
-    # who it is
+    # traits
     "AnimalType",
     "Species",
     "PrimaryBreed",
@@ -222,7 +222,7 @@ COLUMNS = [
     "DOB",
     "AgeAtIntake",
     "LifeStage",
-    # how it arrived
+    # arrival circumstances
     "IntakeDate",
     "IntakeMonth",
     "IntakeType",

@@ -9,3 +9,8 @@ __pycache__/
 
 # Local Python virtual environment
 .venv/
+
+instructions.md
+GLOSSARY.md
+fixes-log.md
+scripts/export_static.py

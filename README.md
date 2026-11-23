@@ -2,7 +2,7 @@
 
 ## Guiding question
 
-What decides how long an animal stays and whether it's adopted or euthanized: who it is (species, age, breed, sex) or how it arrived (health condition, intake type)?
+What decides how long an animal stays and whether it's adopted or euthanized: its traits (species, age, breed, sex) or its arrival circumstances (health at intake, intake type, where it was found)?
 
 ## Data
 
@@ -22,6 +22,8 @@ data/
   zip_boundaries.geojson       simplified San José-area ZIP code shapes
 charts/
   map.html, map.json           the map (preview in a browser / embed on the website)
+  outcome_counts.png           V1 as a static image for the website
+  dogs_vs_cats.png             V6 as a static image for the website
 *.ipynb                        exploratory charts (read data/shelter_clean.csv)
 requirements.txt               Python packages the scripts and notebooks need
 .venv/                         your local Python environment (not committed)
