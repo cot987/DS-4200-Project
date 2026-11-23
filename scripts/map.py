@@ -57,7 +57,11 @@ PLACES = [
     ("Alum Rock", -121.8270, 37.3680),
     ("Berryessa", -121.8630, 37.3900),
     ("Milpitas", -121.8996, 37.4323),
-    ("North San José", -121.9480, 37.4150),
+    (
+        "North San José",
+        -121.9120,
+        37.4150,
+    ),  # east of center so the legend doesn't hide it
     ("Willow Glen", -121.8950, 37.3020),
     ("Evergreen", -121.7800, 37.3110),
     ("Almaden", -121.8640, 37.2200),
@@ -68,6 +72,8 @@ SHELTER = (-121.8500, 37.2945)
 def load_data():
     """ZIP shapes with one row of stray stats each, plus the citywide values."""
     strays = eligible_strays(pd.read_csv(ROOT / "data" / "shelter_clean.csv"))
+    # Dogs and cats only, like every other chart on the site
+    strays = strays[strays["Species"].isin(["DOG", "CAT"])]
     coords = pd.read_csv(ROOT / "data" / "crossing_coords.csv", dtype={"zip": str})
     precise = coords[coords["match_type"].isin(GOOD_MATCHES) & coords["zip"].notna()]
     strays = strays.merge(precise[["query", "zip"]], on="query")
@@ -198,7 +204,7 @@ def make_chart(zips, city):
             width=560,
             height=345,
             title=alt.Title(
-                "Where: each ZIP compared with the city average",
+                "Each ZIP compared with the city average",
                 subtitle=f"Blank = fewer than {MIN_STRAYS} strays. ◆ = the shelter.",
                 anchor="start",
             ),
@@ -271,14 +277,9 @@ def make_chart(zips, city):
             title=alt.Title(
                 "ZIP codes with more euthanasia also have more strays arriving in "
                 "severe medical condition",
-                subtitle=[
-                    f"Across the {len(points)} colored ZIP codes, r = {r:.2f}. "
-                    f"City values: {city['euth']:.0%} euthanized, "
-                    f"{city['stay']:g}-day median stay, "
-                    f"{city['severe']:.0%} arrive in severe medical condition.",
-                    "Drag a box on the scatterplot to highlight those ZIPs on the map. "
-                    "Hover a ZIP on either side to find it on the other. Strays only.",
-                ],
+                # City values and how-to text live in the website text instead
+                subtitle=f"Stray dogs and cats only. r = {r:.2f} across the "
+                f"{len(points)} colored ZIP codes.",
                 anchor="start",
                 offset=12,
             ),

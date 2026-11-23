@@ -1,0 +1,303 @@
+/* One stylesheet for the whole site.
+   The page stays quiet (white, grays, no accent color) so the only colors
+   on screen are the charts' own, where color carries meaning. */
+
+:root {
+  --text: #1a1a1a;
+  --muted: #555555;
+  --faint: #767676;
+  --rule: #e4e4e4;
+  --panel: #f5f5f4;
+  --text-width: 680px;
+  --chart-width: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Leave room for the sticky menu when a link jumps to a section */
+  scroll-padding-top: 4rem;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: #b5b5b5;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Sticky menu ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header nav {
+  max-width: var(--text-width);
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.site-header a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  color: var(--text);
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  padding: 0 1rem 4rem;
+}
+
+/* Text stays in a narrow column that is easy to read */
+.prose {
+  max-width: var(--text-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+section {
+  margin-top: 4.5rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+/* ---------- Title ---------- */
+
+.hero {
+  max-width: var(--text-width);
+  margin: 4rem auto 0;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- Intro ---------- */
+
+.question {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  padding-left: 1rem;
+  border-left: 3px solid var(--text);
+  margin: 1.5rem 0;
+}
+
+/* Side-by-side boxes (definitions in Intro, column groups in Data) */
+.definitions,
+.columns {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.definitions {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.columns {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.definitions > div,
+.columns > div {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+
+.definitions h3,
+.columns h3 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.definitions p,
+.columns p {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ---------- Chart sections ---------- */
+
+.chart-section {
+  margin-top: 4.5rem;
+}
+
+/* Story label above each chart heading: Overview / Traits / Arrival / ... */
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 0.25rem;
+}
+
+.chart-section h3 {
+  font-size: 1.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+/* "Try it" instructions above each interactive chart */
+.try-it {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.try-it-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 0.35rem;
+}
+
+.try-it ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/* Charts may be wider than the text. On narrow screens they scroll
+   sideways inside this box instead of shrinking until they can't be read. */
+.chart {
+  max-width: var(--chart-width);
+  margin: 1.75rem auto;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.chart img {
+  max-width: none;
+  height: auto;
+}
+
+.vis {
+  display: inline-block;
+  text-align: left;
+  min-height: 200px;
+  color: var(--faint);
+  font-size: 0.95rem;
+}
+
+/* Vega puts the dropdown/radio buttons under the chart */
+.vis .vega-bindings {
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+.vis .vega-bind-name {
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.vis .vega-bindings select {
+  font: inherit;
+  padding: 0.2rem 0.4rem;
+}
+
+.vis .vega-bind-radio label {
+  margin-right: 0.85rem;
+}
+
+/* ---------- Findings and references ---------- */
+
+.conclusions li,
+.references li {
+  margin-bottom: 0.75rem;
+}
+
+.references {
+  font-size: 0.95rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding: 2rem 1rem 3rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}

@@ -22,8 +22,15 @@ data/
   zip_boundaries.geojson       simplified San José-area ZIP code shapes
 charts/
   map.html, map.json           the map (preview in a browser / embed on the website)
+  outcomes_by_life_stage.json  V3, saved by Final_Visualizations.ipynb
+  length_of_stay.json          V4, saved by Final_Visualizations.ipynb
+  defied_the_odds.json         V5, saved by Final_Visualizations.ipynb
   outcome_counts.png           V1 as a static image for the website
   dogs_vs_cats.png             V6 as a static image for the website
+  config.json                  font and title style shared by every chart on the website
+index.html                     the project website (one scrolling page)
+css/style.css                  website styles
+js/charts.js                   draws the interactive charts from charts/*.json
 *.ipynb                        exploratory charts (read data/shelter_clean.csv)
 requirements.txt               Python packages the scripts and notebooks need
 .venv/                         your local Python environment (not committed)
@@ -49,9 +56,25 @@ All outputs are committed, so you only need to rerun a step if you change it or 
    python scripts/map.py
    ```
 
+## Website
+
+`index.html` is the project website. It loads the chart JSON files with `fetch`, which
+browsers block for pages opened straight from disk, so preview it through a local server:
+
+```bash
+python3 -m http.server
+```
+
+Then open <http://localhost:8000>. If you change a chart in `Final_Visualizations.ipynb`,
+rerun the notebook: V3, V4, and V5 save their JSON into `charts/` themselves.
+
 ## Charts
 
 | Chart | Status | File |
 | --- | --- | --- |
-| Map + linked scatterplot: ZIP codes with more euthanasia also have more strays arriving in severe medical condition | Done (interactive: metric radio buttons, brush on scatterplot highlights map, linked hover + tooltips) | `charts/map.html` |
-| Exploratory charts | Early drafts | notebooks |
+| V1 Outcome counts | Static image | `charts/outcome_counts.png` |
+| V3 Outcomes by life stage | Interactive: hover, click a bar to filter | `charts/outcomes_by_life_stage.json` |
+| V6 Dogs vs. cats | Static image | `charts/dogs_vs_cats.png` |
+| V4 Length of stay by factor | Interactive: dropdown, click a bar to highlight | `charts/length_of_stay.json` |
+| Map + linked scatterplot: ZIP codes with more euthanasia also have more strays arriving in severe medical condition | Interactive: measure radio buttons, brush on scatterplot highlights map, linked hover + tooltips | `charts/map.json` |
+| V5 Defied the odds | Interactive: click a region, brush, tooltips | `charts/defied_the_odds.json` |

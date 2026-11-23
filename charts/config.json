@@ -1,0 +1,12 @@
+{
+  "font": "Inter",
+  "title": {
+    "anchor": "start",
+    "fontSize": 16,
+    "fontWeight": "normal",
+    "color": "#1a1a1a",
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555",
+    "subtitlePadding": 4
+  }
+}
