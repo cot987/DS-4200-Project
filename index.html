@@ -71,7 +71,7 @@
       <p>Here are the questions our charts attempt to answer:</p>
       <ol class="tasks">
         <li><strong>What usually happens to animals checked in at the shelter?</strong>
-        <li><strong>Do traits change outcomes?</strong> Are older animals, cats, or certain coat colors worse off?</li>
+        <li><strong>Do traits change outcomes?</strong> Are cats, older animals, or certain coat colors worse off?</li>
         <li><strong>What drives length of stay?</strong> Traits and arrival circumstances side by side.</li>
         <li><strong>Does where a stray is found matter?</strong> Comparing San José ZIP codes.</li>
       </ol>
@@ -127,9 +127,9 @@
       <div class="prose">
         <h2>Charts</h2>
         <p>
-          The charts move from an overview, to traits, to arrival circumstances, to both
-          together. The label above each heading shows which part of the question it covers.
-          Length of stay is always summarized with the <em>median</em>, because a few stays last
+          The charts start with an overview, then look at traits and arrival circumstances, and
+          end with both together. The label above each heading shows which part of the question
+          it covers. Length of stay is always summarized with the <em>median</em>, because a few stays last
           for months.
         </p>
       </div>
@@ -139,11 +139,11 @@
         <div class="prose">
           <p class="label">Overview</p>
           <h3>What usually happens to a dog or cat at the shelter?</h3>
-          <p class="lead">How all 9,565 stays ended.</p>
+          <p class="lead">How all 9,565 stays ended, with each bar split into dogs and cats.</p>
         </div>
         <figure class="chart">
-          <img src="charts/outcome_counts.png" width="660" height="477"
-               alt="Bar chart of how 9,565 dog and cat stays ended: adoption 4,083, transfer to partner 2,291, euthanasia 1,229, returned to owner 945, returned to field 726, died 253, other 38. Adoption is the most common outcome, and about one in eight stays ends in euthanasia.">
+          <img src="charts/outcome_counts.png" width="660" height="502"
+               alt="Stacked bar chart of how 9,565 dog and cat stays ended, split by species. Adoption 4,083 (2,688 cats, 1,395 dogs), transfer to partner 2,291 (1,265 cats, 1,026 dogs), euthanasia 1,229 (1,060 cats, 169 dogs), returned to owner 945 (115 cats, 830 dogs), returned to field 726 (all cats), died 253 (237 cats, 16 dogs), other 38 (19 each).">
         </figure>
         <div class="prose">
           <p class="finding">
@@ -151,8 +151,39 @@
             new home. Another 24% go to partner rescue groups, and 18% go back where they came
             from, either to an owner (10%) or, for community cats, to the neighborhood where they
             were found (8%). <strong>About one in eight</strong> (13%, 1,229) ends in euthanasia.
-            The rest of the page asks what separates those animals, and the ones who wait
-            longest, from everyone else.
+            The species split shows that dogs and cats leave in different ways. Most euthanasias
+            and deaths are cats, while most animals returned to their owners are dogs
+            (830 of 945). The rest of the page asks what separates the animals who are
+            euthanized, and the ones who wait longest, from everyone else.
+          </p>
+        </div>
+      </article>
+
+      <!-- V6: dogs vs. cats (static) -->
+      <article class="chart-section" id="chart-species">
+        <div class="prose">
+          <p class="label">Overview: zoom in</p>
+          <h3>Are cats worse off than dogs?</h3>
+          <p class="lead">
+            A closer look at the chart above. There are almost twice as many cats as dogs (6,110
+            vs. 3,455), so counts can mislead. Here adoption and euthanasia are shown as a share of each species.
+          </p>
+        </div>
+        <figure class="chart">
+          <img src="charts/dogs_vs_cats.png" width="565" height="428"
+               alt="Grouped bar chart comparing dogs and cats. Adoption rates are similar: 40% of dogs and 44% of cats. Euthanasia rates are not: 5% of dogs and 17% of cats.">
+        </figure>
+        <div class="prose">
+          <p class="finding">
+            At first glance, yes. Cats make up 1,060 of the 1,229 euthanasias above, and that is
+            not just because there are more cats. As a share of each species, dogs and cats are
+            adopted at similar rates (40% and 44%), but cats are
+            euthanized about <strong>3.5 times</strong> as often (17.3% vs. 4.9%). An important factor is
+            how they arrive: <strong>19%</strong> of cats come in with a severe medical
+            condition, compared with <strong>6%</strong> of dogs, and almost no healthy cats
+            are euthanized (<strong>0%</strong>, vs. 1% of healthy dogs). If cats arrived as
+            healthy as dogs do, their euthanasia rate would be about <strong>5%</strong>, the
+            same as dogs'.
           </p>
         </div>
       </article>
@@ -160,21 +191,23 @@
       <!-- V2: age at intake by sex (static) -->
       <article class="chart-section" id="chart-age-sex">
         <div class="prose">
-          <p class="label">Overview</p>
+          <p class="label">Traits</p>
           <h3>Who comes into the shelter?</h3>
-          <p class="lead">The ages of the animals that arrive, split by sex.</p>
+          <p class="lead">The ages of the animals that arrive, split by species and by sex.</p>
         </div>
         <figure class="chart">
-          <img src="charts/age_by_sex.png" width="685" height="437"
-               alt="Two histograms of age at intake, one for female and one for male dogs and cats. Both have the same shape: a tall bar for animals under one year old, then a long, thin tail out to about 20 years.">
+          <img src="charts/age_by_sex.png" width="646" height="474"
+               alt="Four histograms of age at intake in a grid: dogs on the top row, cats on the bottom, females on the left, males on the right. Within each species, the female and male histograms have the same shape. Cats have one very tall bar for kittens under one year old (about 2,000 of each sex). Dogs are spread more evenly across the first few years.">
         </figure>
         <div class="prose">
           <p class="finding">
-            Most animals arrive very young: <strong>55%</strong> are under one year old, and only
-            6% are 8 or older. The female and male histograms have almost the same shape, and the
-            split is close to even (48% female, 52% male). Sex barely changes outcomes either:
-            46% of females and 44% of males are adopted. So sex is a trait that doesn't matter
-            much, while age, as the next chart shows, does.
+            Species changes the age picture far more than sex does. <strong>71%</strong> of cats
+            arrive under one year old, most of them kittens, compared with <strong>29%</strong> of
+            dogs. The median cat is about 2 months old at intake, and the median dog is 2 years.
+            Within each species, the female and male histograms have almost the same shape. Sex
+            barely changes outcomes either: 48% of female and 47% of male cats are adopted, and
+            43% of female and 39% of male dogs. So sex is a trait that doesn't matter much, while
+            age, as the next chart shows, does.
           </p>
         </div>
       </article>
@@ -199,60 +232,14 @@
         </figure>
         <div class="prose">
           <p class="finding">
-            Life stage is the one trait with a big gap. Only <strong>14%</strong> of seniors (dogs 8+ and
+            The bars show counts, so you can see how few seniors there are: 462, compared with
+            4,886 babies (most of them kittens). The small group still has the worst outcomes.
+            Only <strong>14%</strong> of seniors (dogs 8+ and
             cats 10+) are adopted, compared with 31% of
             adults and 52% of babies, and <strong>32%</strong> are euthanized, compared with 11%
             to 14% for every other stage. Not all of the news is bad: 32% of seniors go home to
             their owners, the most of any stage. Babies, at the other end, are mostly adopted or
             sent to partner groups.
-          </p>
-        </div>
-      </article>
-
-      <!-- V8: adoption rate by coat color (interactive) -->
-      <article class="chart-section" id="chart-color">
-        <div class="prose">
-          <p class="label">Traits</p>
-          <h3>Does coat color matter?</h3>
-          <p class="lead">
-            Color is the first thing an adopter sees. Brown and colleagues (2013) found that looks
-            affected how long dogs stayed at two shelters. Here is adoption rate by primary coat
-            color, for color groups with at least 25 animals.
-          </p>
-        </div>
-        <figure class="chart">
-          <div class="vis" id="vis-color" data-spec="charts/coat_color.json">Loading chart…</div>
-        </figure>
-        <div class="prose">
-          <p class="finding">
-            Color makes some difference, but not much. Within each group in the “Animal” menu,
-            adoption rates vary by <strong>15 to 22 points</strong> from the least to the most
-            adopted color: for kittens, from 44% to 61%. Some of that is chance, since several
-            color groups have fewer than 50 animals. For comparison, health at intake moves
-            adoption from 12% (severe medical) to 54% (healthy), about twice as wide a gap.
-          </p>
-        </div>
-      </article>
-
-      <!-- V6: dogs vs. cats (static) -->
-      <article class="chart-section" id="chart-species">
-        <div class="prose">
-          <p class="label">Traits</p>
-          <h3>Are cats worse off than dogs?</h3>
-        </div>
-        <figure class="chart">
-          <img src="charts/dogs_vs_cats.png" width="565" height="418"
-               alt="Grouped bar chart comparing dogs and cats. Adoption rates are similar: 40% of dogs and 44% of cats. Euthanasia rates are not: 5% of dogs and 17% of cats.">
-        </figure>
-        <div class="prose">
-          <p class="finding">
-            At first glance, yes. Dogs and cats are adopted at similar rates, but cats are
-            euthanized about <strong>3.5 times</strong> as often (17.3% vs. 4.9%). An important factor is
-            how they arrive: <strong>19%</strong> of cats come in with a severe medical
-            condition, compared with <strong>6%</strong> of dogs, and almost no healthy cats
-            are euthanized (<strong>0%</strong>, vs. 1% of healthy dogs). If cats arrived as
-            healthy as dogs do, their euthanasia rate would be about <strong>5%</strong>, the
-            same as dogs'.
           </p>
         </div>
       </article>
@@ -267,7 +254,7 @@
             <p class="try-it-title">Try it</p>
             <ul>
               <li><strong>Pick a factor</strong> from the “Compare by” menu under the chart. The top bars show the median stay for each group.</li>
-              <li><strong>Click</strong> a bar. That group's stays turn blue in the histogram below, on top of all dogs and cats in gray. Click empty space to clear it.</li>
+              <li><strong>Click</strong> a bar. The bar turns dark gray, and that group's stays turn dark gray in the histogram below, on top of all dogs and cats in light gray. Click empty space to clear it.</li>
               <li><strong>Hover</strong> a bar for its median and average stay and its number of animals.</li>
             </ul>
           </div> -->
@@ -284,6 +271,31 @@
             (returned) to 16 (confiscated). Among traits, species makes no difference at all
             (8 days for both). Short isn't always good: severe medical stays are short because
             most of those animals are euthanized, while adopted animals wait a median of 23 days.
+          </p>
+        </div>
+      </article>
+
+      <!-- V8: adoption rate by coat color (interactive) -->
+      <article class="chart-section" id="chart-color">
+        <div class="prose">
+          <p class="label">Traits</p>
+          <h3>Does coat color matter?</h3>
+          <p class="lead">
+            Back to traits. Color is the first thing an adopter sees. Brown and colleagues (2013) found that looks
+            affected how long dogs stayed at two shelters. Here is adoption rate by primary coat
+            color, for color groups with at least 25 animals.
+          </p>
+        </div>
+        <figure class="chart">
+          <div class="vis" id="vis-color" data-spec="charts/coat_color.json">Loading chart…</div>
+        </figure>
+        <div class="prose">
+          <p class="finding">
+            Color makes some difference, but not much. Within each group in the “Animal” menu,
+            adoption rates vary by <strong>15 to 22 points</strong> from the least to the most
+            adopted color: for kittens, from 44% to 61%. Some of that is chance, since several
+            color groups have fewer than 50 animals. For comparison, life stage moves adoption
+            from 14% (seniors) to 52% (babies), about twice as wide a gap.
           </p>
         </div>
       </article>

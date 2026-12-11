@@ -4,3 +4,4 @@ geopandas>=1.0
 shapely>=2.1
 requests
 ipykernel
+nbconvert

@@ -281,7 +281,6 @@ def make_chart(zips, city):
                 subtitle=f"Stray dogs and cats only. r = {r:.2f} across the "
                 f"{len(points)} colored ZIP codes.",
                 anchor="start",
-                offset=12,
             ),
         )
         .configure_view(stroke=None)
