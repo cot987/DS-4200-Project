@@ -59,6 +59,14 @@ All outputs are committed, so you only need to rerun a step if you change it or 
    python scripts/map.py
    ```
 
+1. If you change a chart in `Final_Visualizations.ipynb`, rerun the whole notebook, then
+   re-export the static PNGs (V1, V2 and V6):
+
+   ```bash
+   jupyter nbconvert --to notebook --execute --inplace Final_Visualizations.ipynb
+   uv run scripts/export_static.py
+   ```
+
 ## Website
 
 `index.html` is the project website. It loads the chart JSON files with `fetch`, which
