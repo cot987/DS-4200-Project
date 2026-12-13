@@ -2,11 +2,13 @@
 
 ## Guiding question
 
-What decides how long an animal stays and whether it's adopted or euthanized: its traits (species, age, breed, sex) or its arrival circumstances (health at intake, intake type, where it was found)?
+How do length of stay and outcomes vary with an animal's traits (species, life stage, sex, coat color) and arrival circumstances (health at intake, intake type, where it was found)?
 
 ## Data
 
 San José Animal Care Center intakes and outcomes, fiscal year 2025–26, from the [City of San José open data portal](https://data.sanjoseca.gov/dataset/animal-shelter-intake-and-outcomes). The raw export (`animalshelterdata_fy2526.csv`) has 10,739 rows, one per shelter stay. After cleaning, it has 9,945 rows and 30 columns.
+
+The analysis starts with 9,565 completed stays by 9,111 distinct dogs and cats. Each return visit counts as a separate stay. The charts report outcomes at this shelter. The data doesn't tell us what happened after a transfer to a partner.
 
 ## Project layout
 
@@ -81,14 +83,16 @@ rerun the notebook: V3, V4, V5, V7, and V8 save their JSON into `charts/` themse
 
 ## Charts
 
-| Chart | Status | File |
-| --- | --- | --- |
-| V1 Outcome counts | Static image | `charts/outcome_counts.png` |
-| V2 Age at intake by sex | Static image | `charts/age_by_sex.png` |
-| V3 Outcomes by life stage | Interactive: hover, click a bar to filter | `charts/outcomes_by_life_stage.json` |
-| V8 Adoption rate by coat color | Interactive: animal dropdown, tooltips | `charts/coat_color.json` |
-| V6 Dogs vs. cats | Static image | `charts/dogs_vs_cats.png` |
-| V4 Length of stay by factor | Interactive: dropdown, click a bar to highlight | `charts/length_of_stay.json` |
-| Map + linked scatterplot: ZIP codes with more euthanasia also have more strays arriving in severe medical condition | Interactive: measure radio buttons, brush on scatterplot highlights map, linked hover + tooltips | `charts/map.json` |
-| V5 Defied the odds | Interactive: click a region, brush, tooltips | `charts/defied_the_odds.json` |
-| V7 Net intake vs. euthanasia rate (Future work) | Interactive: species and timing dropdowns, tooltips | `charts/intake_pressure.json` |
+Figures follow the website order. The V numbers identify the corresponding cells in `Final_Visualizations.ipynb`.
+
+| Figure | Source | How to read it | File |
+| --- | --- | --- | --- |
+| 1. Outcome counts | V1 | Static image | `charts/outcome_counts.png` |
+| 2. Dogs vs. cats | V6 | Static image | `charts/dogs_vs_cats.png` |
+| 3. Age at intake by sex | V2 | Static image | `charts/age_by_sex.png` |
+| 4. Outcomes by life stage | V3 | Click a stage to see its outcome percentages. | `charts/outcomes_by_life_stage.json` |
+| 5. Health at intake, length of stay and outcome | V4 | Select a health group to compare stay lengths and outcomes. | `charts/length_of_stay.json` |
+| 6. Adoption rate by coat color | V8 | Choose an animal type and hover for counts. | `charts/coat_color.json` |
+| 7. Strays by ZIP code | `scripts/map.py` | Switch measures or brush the scatterplot to highlight ZIP codes on the map. | `charts/map.json` |
+| 8. Adoption and length of stay by life stage | V5 | Compare life stages, brush a range and hover for group details. | `charts/defied_the_odds.json` |
+| 9. Net intake and euthanasia rate | V7 | Switch species or compare with the following month. | `charts/intake_pressure.json` |

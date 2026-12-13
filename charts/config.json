@@ -1,5 +1,7 @@
 {
   "font": "Inter",
+  "axis": {"labelFontSize": 12, "titleFontSize": 13},
+  "legend": {"labelFontSize": 12, "titleFontSize": 13},
   "title": {
     "anchor": "start",
     "fontSize": 16,

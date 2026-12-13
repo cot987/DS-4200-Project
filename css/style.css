@@ -235,8 +235,8 @@ li + li {
   padding-left: 1.2rem;
 }
 
-/* Charts may be wider than the text. On narrow screens they scroll
-   sideways inside this box instead of shrinking until they can't be read. */
+/* Keep the whole figure in view, including the legend on smaller laptops.
+   The SVG viewBox preserves the aspect ratio when a chart needs to shrink. */
 .chart {
   max-width: var(--chart-width);
   margin: 1.75rem auto;
@@ -244,8 +244,10 @@ li + li {
   text-align: center;
 }
 
-.chart img {
-  max-width: none;
+.chart img,
+.chart .vega-embed,
+.chart svg.marks {
+  max-width: 100%;
   height: auto;
 }
 
