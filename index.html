@@ -39,7 +39,7 @@
       <h1>What Decides a Shelter Animal's Fate?</h1>
       <p class="subtitle">
         San José Animal Care Center, July 2025 – June 2026.
-        How an animal arrives matters more than what it is.
+        Adoption and euthanasia rates vary sharply with health at intake and age.
       </p>
     </div>
 
@@ -47,14 +47,14 @@
     <section id="intro" class="prose">
       <h2>Intro</h2>
       <p>
-        In one year, the San José Animal Care Center took in more than 10,000 animals. Some went
-        home within a day. Others waited months for an adopter. About one in eight dogs and cats
-        was euthanized. Knowing what separates these animals shows shelters, rescue groups, and
-        adopters where help would matter most.
+        The San José Animal Care Center recorded more than 10,000 intakes in one year.
+        Some animals went home within a day. Others waited months for an adopter. About one
+        in eight completed dog and cat stays ended in euthanasia. Where could shelters,
+        rescue groups, and adopters focus their efforts?
       </p>
       <p class="question">
-        What decides how long an animal stays and whether it's adopted or euthanized: its
-        traits, or its arrival circumstances?
+        How do animals’ traits and arrival circumstances relate to how long they stay
+        and whether they are adopted or euthanized?
       </p>
 
       <div class="definitions">
@@ -68,12 +68,12 @@
         </div>
       </div>
 
-      <p>Here are the questions our charts attempt to answer:</p>
+      <p>Here are the questions we explore.</p>
       <ol class="tasks">
-        <li><strong>What usually happens to animals checked in at the shelter?</strong>
-        <li><strong>Do traits change outcomes?</strong> Are cats, older animals, or certain coat colors worse off?</li>
-        <li><strong>What drives length of stay?</strong> Traits and arrival circumstances side by side.</li>
-        <li><strong>Does where a stray is found matter?</strong> Comparing San José ZIP codes.</li>
+        <li><strong>How do shelter stays end?</strong> Compare the outcomes for cats and dogs.</li>
+        <li><strong>How do outcomes vary by trait?</strong> Look for differences by age, sex, and coat color.</li>
+        <li><strong>What does a short stay mean?</strong> Compare time in the shelter and outcomes by health at intake.</li>
+        <li><strong>Does where a stray is found matter?</strong> Compare San José ZIP codes.</li>
       </ol>
     </section>
 
@@ -84,11 +84,11 @@
         We use the San José Animal Care Center's intake and outcome records for fiscal year
         2025–26, published on the
         <a href="https://data.sanjoseca.gov/dataset/animal-shelter-intake-and-outcomes">City of San José open data portal</a>.
-        The file covers every animal taken in from July 1, 2025 to June 30, 2026. It has
-        10,739 rows and 21 columns, with one row per stay: an animal that comes back
-        gets a new row. After cleaning, 9,945 stays and 30 columns remain. Every chart uses the
-        9,565 dogs and cats (6,110 cats and 3,455 dogs, puppies and kittens
-        included). The 380 other animals, such as rabbits and birds, are left out.
+        The file covers July 1, 2025 through June 30, 2026. It has 10,739 rows and 21 columns.
+        Each row represents a stay, so an animal that returns gets a new row. After cleaning,
+        9,945 stays and 30 columns remain. We focus on <strong>9,565 stays by 9,111 distinct
+        dogs and cats</strong>, including puppies and kittens. Cats account for 6,110 stays
+        and dogs for 3,455. We exclude the 380 stays by other species.
       </p>
 
       <div class="columns">
@@ -111,14 +111,15 @@
         We grouped the shelter's raw codes into 5 health groups (healthy, treatable medical,
         severe medical, nursing or pregnant, behavioral or feral) and 7 outcomes. We also added
         life stage (senior starts at 8 years for dogs and 10 for cats), length of stay, and map
-        coordinates for each stray's found location.
+        coordinates for stray pickup locations we could match.
       </p>
       <p>
         <strong>What's missing:</strong> Animals already in the shelter before July 2025 aren't
         included, and stays without an outcome yet were dropped, so the very longest stays are
         undercounted. The data says nothing about an animal's personality, the medical care it
-        received, or who adopted it. A stray's found location is where it was picked up, not
-        where it lived.
+        received, or who adopted it. A stray’s pickup location may differ from its home.
+        For the 24% of dog and cat stays that ended in a transfer, we have no record
+        of what happened at the partner organization.
       </p>
     </section>
 
@@ -142,19 +143,18 @@
           <p class="lead">How all 9,565 stays ended, with each bar split into dogs and cats.</p>
         </div>
         <figure class="chart">
-          <img src="charts/outcome_counts.png" width="660" height="502"
+          <img src="charts/outcome_counts.png" width="675" height="519"
                alt="Stacked bar chart of how 9,565 dog and cat stays ended, split by species. Adoption 4,083 (2,688 cats, 1,395 dogs), transfer to partner 2,291 (1,265 cats, 1,026 dogs), euthanasia 1,229 (1,060 cats, 169 dogs), returned to owner 945 (115 cats, 830 dogs), returned to field 726 (all cats), died 253 (237 cats, 16 dogs), other 38 (19 each).">
         </figure>
         <div class="prose">
           <p class="finding">
-            Adoption is the most common outcome: <strong>43%</strong> of stays (4,083) end with a
-            new home. Another 24% go to partner rescue groups, and 18% go back where they came
-            from, either to an owner (10%) or, for community cats, to the neighborhood where they
-            were found (8%). <strong>About one in eight</strong> (13%, 1,229) ends in euthanasia.
-            The species split shows that dogs and cats leave in different ways. Most euthanasias
-            and deaths are cats, while most animals returned to their owners are dogs
-            (830 of 945). The rest of the page asks what separates the animals who are
-            euthanized, and the ones who wait longest, from everyone else.
+            Adoption was the most common outcome, accounting for <strong>42.7%</strong> of stays
+            (4,083). Another 24.0% ended in a transfer to a partner organization, 9.9% in a
+            return to the owner, and 7.6% in a return to the field for community cats.
+            <strong>About one in eight stays</strong> (12.8%, or 1,229) ended in euthanasia.
+            Cats accounted for most euthanasias, while dogs accounted for most returns
+            to owners (830 of 945). How much of that difference reflects the number
+            of cats and dogs entering the shelter?
           </p>
         </div>
       </article>
@@ -165,25 +165,22 @@
           <p class="label">Overview: zoom in</p>
           <h3>Are cats worse off than dogs?</h3>
           <p class="lead">
-            A closer look at the chart above. There are almost twice as many cats as dogs (6,110
-            vs. 3,455), so counts can mislead. Here adoption and euthanasia are shown as a share of each species.
+            There were 6,110 cat stays and 3,455 dog stays. Comparing percentages within
+            each species accounts for that difference in group size.
           </p>
         </div>
         <figure class="chart">
-          <img src="charts/dogs_vs_cats.png" width="565" height="428"
-               alt="Grouped bar chart comparing dogs and cats. Adoption rates are similar: 40% of dogs and 44% of cats. Euthanasia rates are not: 5% of dogs and 17% of cats.">
+          <img src="charts/dogs_vs_cats.png" width="579" height="429"
+               alt="Grouped bar chart of adoption and euthanasia rates by stay. Adoption accounted for 40.4% of dog stays and 44.0% of cat stays. Euthanasia accounted for 4.9% of dog stays and 17.3% of cat stays.">
         </figure>
         <div class="prose">
           <p class="finding">
-            At first glance, yes. Cats make up 1,060 of the 1,229 euthanasias above, and that is
-            not just because there are more cats. As a share of each species, dogs and cats are
-            adopted at similar rates (40% and 44%), but cats are
-            euthanized about <strong>3.5 times</strong> as often (17.3% vs. 4.9%). An important factor is
-            how they arrive: <strong>19%</strong> of cats come in with a severe medical
-            condition, compared with <strong>6%</strong> of dogs, and almost no healthy cats
-            are euthanized (<strong>0%</strong>, vs. 1% of healthy dogs). If cats arrived as
-            healthy as dogs do, their euthanasia rate would be about <strong>5%</strong>, the
-            same as dogs'.
+            Adoption rates were close (44.0% for cats and 40.4% for dogs), but cat stays
+            ended in euthanasia about <strong>3.5 times</strong> as often as dog stays
+            (17.3% vs. 4.9%). Health at intake also differed. Staff classified 19.2% of cat
+            intakes and 5.5% of dog intakes as severe medical cases. Among stays classified
+            as healthy, euthanasia was rare for both species
+            (<strong>0.1% for cats</strong> and <strong>0.6% for dogs</strong>).
           </p>
         </div>
       </article>
@@ -193,21 +190,21 @@
         <div class="prose">
           <p class="label">Traits</p>
           <h3>Who comes into the shelter?</h3>
-          <p class="lead">The ages of the animals that arrive, split by species and by sex.</p>
+          <p class="lead">These histograms include the 9,054 dog and cat stays with both age and sex recorded.</p>
         </div>
         <figure class="chart">
-          <img src="charts/age_by_sex.png" width="646" height="474"
+          <img src="charts/age_by_sex.png" width="654" height="477"
                alt="Four histograms of age at intake in a grid: dogs on the top row, cats on the bottom, females on the left, males on the right. Within each species, the female and male histograms have the same shape. Cats have one very tall bar for kittens under one year old (about 2,000 of each sex). Dogs are spread more evenly across the first few years.">
         </figure>
         <div class="prose">
           <p class="finding">
-            Species changes the age picture far more than sex does. <strong>71%</strong> of cats
-            arrive under one year old, most of them kittens, compared with <strong>29%</strong> of
-            dogs. The median cat is about 2 months old at intake, and the median dog is 2 years.
-            Within each species, the female and male histograms have almost the same shape. Sex
-            barely changes outcomes either: 48% of female and 47% of male cats are adopted, and
-            43% of female and 39% of male dogs. So sex is a trait that doesn't matter much, while
-            age, as the next chart shows, does.
+            Among the stays shown, cats were under one year old at intake
+            <strong>71%</strong> of the time, compared with <strong>29%</strong> for dogs.
+            The median age was about two months for cats and two years for dogs.
+            Within each species, the age distributions look similar for females and males.
+            Adoption rates were also close among these stays (47.5% for female cats and 47.3%
+            for male cats, 42.6% for female dogs and 39.0% for male dogs). The next chart
+            compares outcomes across life stages.
           </p>
         </div>
       </article>
@@ -216,61 +213,54 @@
       <article class="chart-section" id="chart-life-stage">
         <div class="prose">
           <p class="label">Traits</p>
-          <h3>Does age change what happens to an animal?</h3>
-          <p class="lead">Breaking outcomes down by life stage shows whether age is one of the traits that matters.</p>
-          <!-- <div class="try-it">
+          <h3>How do outcomes vary by age?</h3>
+          <p class="lead">Counts show how many stays each stage represents. Percentages let us compare groups of different sizes.</p>
+          <div class="try-it">
             <p class="try-it-title">Try it</p>
             <ul>
-              <li><strong>Hover</strong> a bar segment to see how many animals in that life stage had that outcome.</li>
-              <li><strong>Click</strong> a life stage's bar. The panel on the right shows only that stage's outcomes.</li>
-              <li><strong>Double-click</strong> to go back to all stages.</li>
+              <li><strong>Click the Senior bar</strong> on the left to see that group’s outcomes on the right.</li>
+              <li><strong>Hover</strong> over a segment for its count and share. <strong>Double-click</strong> the left chart to show all stages again.</li>
             </ul>
-          </div> -->
+          </div>
         </div>
         <figure class="chart">
           <div class="vis" id="vis-life-stage" data-spec="charts/outcomes_by_life_stage.json">Loading chart…</div>
         </figure>
         <div class="prose">
           <p class="finding">
-            The bars show counts, so you can see how few seniors there are: 462, compared with
-            4,886 babies (most of them kittens). The small group still has the worst outcomes.
-            Only <strong>14%</strong> of seniors (dogs 8+ and
-            cats 10+) are adopted, compared with 31% of
-            adults and 52% of babies, and <strong>32%</strong> are euthanized, compared with 11%
-            to 14% for every other stage. Not all of the news is bad: 32% of seniors go home to
-            their owners, the most of any stage. Babies, at the other end, are mostly adopted or
-            sent to partner groups.
+            There were 462 senior stays (dogs aged 8+ and cats aged 10+) and 4,886 baby
+            stays, mostly kittens. Adoption accounted for <strong>14.3%</strong> of senior
+            stays, compared with 30.6% for adults and 51.9% for babies. Seniors had the highest
+            euthanasia rate (31.6%), but also the highest rate of return to owners (32.0%).
           </p>
         </div>
       </article>
 
-      <!-- V4: length of stay by factor (interactive) -->
+      <!-- V4: stay duration and outcomes by health at intake -->
       <article class="chart-section" id="chart-stay">
         <div class="prose">
-          <p class="label">Traits vs. arrival</p>
-          <h3>What decides how long an animal stays?</h3>
-          <p class="lead">This chart puts traits and arrival circumstances side by side, using length of stay.</p>
-          <!-- <div class="try-it">
+          <p class="label">Arrival</p>
+          <h3>What does a short stay mean?</h3>
+          <p class="lead">The median stay was eight days. Select an intake health group to see how long its stays lasted and how they ended.</p>
+          <div class="try-it">
             <p class="try-it-title">Try it</p>
             <ul>
-              <li><strong>Pick a factor</strong> from the “Compare by” menu under the chart. The top bars show the median stay for each group.</li>
-              <li><strong>Click</strong> a bar. The bar turns dark gray, and that group's stays turn dark gray in the histogram below, on top of all dogs and cats in light gray. Click empty space to clear it.</li>
-              <li><strong>Hover</strong> a bar for its median and average stay and its number of animals.</li>
+              <li><strong>Click the Healthy bar</strong> to compare its results with Severe medical, the starting selection.</li>
+              <li><strong>Hover</strong> over either lower chart for the number and percentage of stays in that group.</li>
             </ul>
-          </div> -->
+          </div>
         </div>
         <figure class="chart">
           <div class="vis" id="vis-stay" data-spec="charts/length_of_stay.json">Loading chart…</div>
         </figure>
         <div class="prose">
           <p class="finding">
-            The typical stay is <strong>8 days</strong>, though the average is 21 because a few
-            animals stay for months. Arrival circumstances spread stays out the most: by health
-            at intake, the median runs from <strong>1 day</strong> (severe medical) to
-            <strong>14 days</strong> (treatable medical), and by intake type from 4 days
-            (returned) to 16 (confiscated). Among traits, species makes no difference at all
-            (8 days for both). Short isn't always good: severe medical stays are short because
-            most of those animals are euthanized, while adopted animals wait a median of 23 days.
+            Stays in the severe medical group were the shortest, with a median of
+            <strong>one day</strong>. Of those 1,362 stays, <strong>68.1%</strong> ended
+            in euthanasia and 11.5% in adoption. Healthy intakes had a median stay of eight
+            days, with 0.4% ending in euthanasia and 54.3% in adoption. Treatable medical cases
+            had the longest median stay at 14 days. A short stay alone tells us little
+            about whether an animal found a home.
           </p>
         </div>
       </article>
@@ -281,21 +271,27 @@
           <p class="label">Traits</p>
           <h3>Does coat color matter?</h3>
           <p class="lead">
-            Back to traits. Color is the first thing an adopter sees. Brown and colleagues (2013) found that looks
-            affected how long dogs stayed at two shelters. Here is adoption rate by primary coat
-            color, for color groups with at least 25 animals.
+            Brown and colleagues (2013) studied appearance and length of stay at two
+            shelters. Here we compare adoption rates by coat color or pattern, including
+            only groups with at least 25 stays.
           </p>
+          <div class="try-it">
+            <p class="try-it-title">Try it</p>
+            <ul>
+              <li><strong>Choose an animal</strong> below the chart. <strong>Hover</strong> over a bar to see how many stays the rate represents.</li>
+            </ul>
+          </div>
         </div>
         <figure class="chart">
           <div class="vis" id="vis-color" data-spec="charts/coat_color.json">Loading chart…</div>
         </figure>
         <div class="prose">
           <p class="finding">
-            Color makes some difference, but not much. Within each group in the “Animal” menu,
-            adoption rates vary by <strong>15 to 22 points</strong> from the least to the most
-            adopted color: for kittens, from 44% to 61%. Some of that is chance, since several
-            color groups have fewer than 50 animals. For comparison, life stage moves adoption
-            from 14% (seniors) to 52% (babies), about twice as wide a gap.
+            Within each animal category, the gap between the highest and lowest adoption
+            rates by coat color was about <strong>15 to 23 percentage points</strong>.
+            For kittens, rates ranged from 44.4% to 60.8%. Several groups had fewer than
+            50 stays, so these estimates can fluctuate. For comparison, the gap
+            between seniors and babies across all coat colors was 37.6 percentage points.
           </p>
         </div>
       </article>
@@ -305,7 +301,7 @@
         <div class="prose">
           <p class="label">Arrival</p>
           <h3>Does where a stray is found matter?</h3>
-          <p class="lead">For strays, arrival circumstances include a place. Here each San José ZIP code is compared with the city.</p>
+          <p class="lead">Compare the ZIP code where each stray was found with the citywide rates for mapped stray intakes.</p>
           <div class="try-it">
             <p class="try-it-title">Try it</p>
             <ul>
@@ -320,36 +316,34 @@
         </figure>
         <div class="prose">
           <p class="finding">
-            Where strays are euthanized more often is mostly where they arrive sicker: the dots
-            rise from lower left to upper right (<strong>r = 0.82</strong> across the 23 ZIP
-            codes with at least 50 stray dogs and cats). Citywide, <strong>14%</strong> of stray
-            dogs and cats are euthanized and <strong>15%</strong> arrive in severe medical
-            condition. These are the gray lines in the scatterplot and the gray middle of the
-            map's colors. North San José (95134) is about 14 points above the city on both
-            measures, while the lowest ZIPs, in the south and southeast (95118 and 95138), are 6
-            to 9 points below on both. Length of stay, with a citywide median of 8 days, doesn't
-            follow the same pattern (r = −0.13), so where a stray is found seems to matter
-            mainly because of how sick strays from that area tend to be.
+            Across the 23 ZIP codes with at least 50 mapped stray intakes, areas with a
+            higher share of severe medical cases also had higher euthanasia rates
+            (<strong>r = 0.82</strong>). The gray lines show the averages across all 7,018
+            mapped stays, including those in smaller ZIP groups. At intake, 15.1% were severe
+            medical cases and 13.6% of stays ended in euthanasia. North San José (95134)
+            was about 14 percentage points above those averages on both measures.
+            Median stay and euthanasia rate showed little association across ZIP codes
+            (r = −0.13). These comparisons cannot tell us why individual animals had a
+            particular outcome.
           </p>
         </div>
       </article>
 
-      <!-- V5: defied the odds (interactive) -->
+      <!-- V5: adoption and length of stay by life stage and health -->
       <article class="chart-section" id="chart-defied">
         <div class="prose">
-          <p class="label">Both</p>
-          <h3>Which animals defied the odds?</h3>
+          <p class="label">Traits and arrival</p>
+          <h3>Which groups stand out within each life stage?</h3>
           <p class="lead">
-            Last, traits and arrival together. Each bubble is a group of 20 or more dogs (squares)
-            or cats (circles) that share a life stage, intake type, and health at intake. Bigger
-            bubbles are bigger groups.
+            Each dot represents stays with the same species, life stage, intake type,
+            and health classification. Color shows health at intake. The 50 groups
+            with at least 20 stays account for 9,102 of the 9,565 stays.
           </p>
           <div class="try-it">
             <p class="try-it-title">Try it</p>
             <ul>
-              <li><strong>Click</strong> a shaded region. Its bubbles are colored by health at intake.</li>
-              <li><strong>Drag a box</strong> to color any set of bubbles. Drag across the whole chart to color them all.</li>
-              <li><strong>Hover</strong> a bubble for its group, adoption rate, and median stay. <strong>Double-click</strong> to clear.</li>
+              <li><strong>Drag a box</strong> around dots in one panel to highlight the same range of adoption rates and median stay lengths in all four panels.</li>
+              <li><strong>Hover</strong> over a dot for group details. <strong>Double-click</strong> to clear the selection.</li>
             </ul>
           </div>
         </div>
@@ -358,13 +352,12 @@
         </figure>
         <div class="prose">
           <p class="finding">
-            Color all the bubbles and health at intake sorts them: severe medical groups pile up
-            at low adoption (stray adult cats in severe condition are adopted
-            <strong>3%</strong> of the time), while healthy groups sit at high adoption. A few
-            groups beat the odds. Stray kittens labeled behavioral or feral are adopted
-            <strong>83%</strong> of the time, and young stray dogs arriving severely ill 38%.
-            Seniors go the other way: even healthy senior stray dogs are adopted only 19% of the
-            time, a clear sign that age is the one trait that still matters.
+            Groups with severe medical conditions cluster toward the left, where adoption
+            rates are low. Among the groups shown, no senior group reached 20% adoption.
+            Even for <strong>healthy senior stray dogs</strong>, only 11 of 57 stays
+            (19.3%) ended in adoption. At the other end, 30 of 36 stays (83.3%) for
+            stray kittens classified as behavioral or feral ended in adoption. These
+            are small groups, so a few more adoptions could noticeably change the rates.
           </p>
         </div>
       </article>
@@ -375,31 +368,32 @@
       <div class="prose">
       <h2>Findings and future work</h2>
       <p>
-        Across all the charts, one pattern holds: <strong>an animal's arrival circumstances
-        matter more than its traits.</strong> Health at intake is the biggest factor, and among
-        the traits only being a senior matters much.
+        Two patterns stand out in this shelter’s records. Euthanasia was concentrated
+        among severe medical cases, and adoption was less common for seniors even among
+        animals classified as healthy.
       </p>
 
       <ol class="conclusions">
         <li>
-          <strong>Health at intake is the biggest factor.</strong> Only 14% of dogs and cats
-          arrive in severe medical condition, but they account for 76% of all euthanasias.
-          Healthy animals are almost never euthanized (0.4%). Our data can't show which
-          programs work, but it suggests that medical care, both at intake and earlier through
-          low-cost community vet care, is where the shelter could save the most lives.
+          <strong>Health at intake deserves attention.</strong> Severe medical cases made up
+          14.2% of dog and cat stays and <strong>75.5% of euthanasias</strong> (928 of 1,229).
+          Across both species, 13 of 3,439 healthy stays (0.4%) ended in euthanasia.
+          The shelter could assess whether earlier access to veterinary care helps
+          prevent severe illness.
         </li>
         <li>
-          <strong>Being a senior is the one trait that matters.</strong> Even when they arrive
-          healthy, seniors are adopted 22% of the time, compared with 55% for younger healthy
-          animals. Senior-focused adoption events, lower fees, or foster programs could close
-          that gap. A study of older shelter animals by Hawes and colleagues (2018) points the
-          same way.
+          <strong>Healthy seniors had lower adoption rates.</strong> Across all intake types
+          and both species, 19 of 85 healthy senior stays (22.4%) ended in adoption,
+          compared with 55.1% of younger healthy stays. The 85 senior stays include the
+          57 healthy senior stray dog stays highlighted above. The shelter could test senior
+          adoption events, lower fees, or foster programs. Hawes and colleagues (2018)
+          also examined outcomes for older shelter animals.
         </li>
         <li>
-          <strong>Location mostly reflects health, not neighborhood.</strong> ZIP codes where
-          strays arrive sicker are the ones with more euthanasia (r = 0.82). Outreach such as
-          low-cost clinics could be aimed at the areas where strays arrive sickest, starting
-          with North San José.
+          <strong>ZIP codes can help guide outreach.</strong> ZIP codes with higher rates
+          of severe medical intake also had higher euthanasia rates among strays. The shelter
+          could investigate local access to veterinary care in areas such as North San José
+          before deciding where to offer low-cost clinics.
         </li>
       </ol>
 
@@ -416,14 +410,15 @@
       <!-- <p class="label">Early look</p> -->
       <h3 class="early-look-title">Does a crowded shelter euthanize more?</h3>
       <p class="lead">
-        Each band is one month, colored by its <em>net intake</em>: animals entering minus
-        animals leaving. The line is that month's euthanasia rate.
+        Each band shows one month’s <em>net intake</em>, calculated as entries minus
+        exits in our records. This measures change in numbers, and we lack a direct count
+        of occupied kennels. The line shows euthanasia as a share of recorded outcomes.
       </p>
       <div class="try-it">
         <p class="try-it-title">Try it</p>
         <ul>
           <li><strong>Species</strong> (menu under the chart): show dogs only or cats only.</li>
-          <li><strong>Compare with → Following month</strong>: pair each month's net intake with the <em>next</em> month's euthanasia rate, to check whether crowding comes first.</li>
+          <li><strong>Compare with → Following month</strong>: pair each month's net intake with the <em>next</em> month's euthanasia rate, to look for a delayed relationship.</li>
           <li><strong>Hover</strong> a month for how many animals entered and left, and its exact rate.</li>
         </ul>
       </div>
@@ -433,13 +428,14 @@
       </figure>
       <div class="prose">
       <p>
-        Months when more animals arrived than left also had higher euthanasia rates
-        (<strong>r = 0.88</strong> over the 12 months). We don't count this as a finding yet,
-        for two reasons. First, kitten season probably drives both: kitten intakes rise from 45
-        in January to 721 in May. Second, July looks extra crowded only because animals already
-        in the shelter before July aren't in the data, so few animals “leave” that month.
-        Without July, r drops to 0.80, and against the following month's rate it drops to
-        0.51. Separating crowding from the season would need several years of data.
+        Monthly net intake and euthanasia rates rose and fell together
+        (<strong>r = 0.88</strong> across 12 months). Kitten season could influence both
+        measures, with 45 kitten intakes in January and 721 in May. July’s net intake is
+        inflated because animals already in the shelter before July are missing from
+        the exit counts. Excluding July reduces the correlation to 0.80. Comparing net
+        intake with the following month’s rate gives 0.51 across all 11 month pairs,
+        including July. Several years of occupancy and outcome records would help
+        separate seasonal patterns from crowding.
       </p>
       <p>Other ideas for future work:</p>
       <ul>
